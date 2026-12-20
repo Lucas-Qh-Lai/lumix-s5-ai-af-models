@@ -2,7 +2,7 @@
 
 # Custom Subject Training, Quantization & Cross-Model Porting Guide
 
-This guide covers reproducing the v4 models, adding new custom subjects, or porting the toolchain to other Panasonic Venus Engine v10 bodies (S1 / S1H / S1R / GH5II).
+This guide covers reproducing the v1.2 models, adding new custom subjects, or porting the toolchain to other Panasonic Venus Engine v10 bodies (S1 / S1H / S1R / GH5II).
 
 ---
 

@@ -1,0 +1,2592 @@
+{
+  "version": "1.2",
+  "hardware_tested": false,
+  "silicon_o_sc_parity": "0/66 diffs across all 5 packs (all 42 shared hardware descriptors preserved)",
+  "verified_binaries": {
+    "ALL_SUBJECTS": {
+      "bytes": 4194304,
+      "sha256": "9d85318aafc580433ef5e3b5a957a8d25bc8b3fc478695c9497f06428e65436a",
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "layer_count": 117,
+      "factory_o_sc_diffs": 0,
+      "trained_w_sc_updated": 65,
+      "nan_count": 0
+    },
+    "HUMAN_EYE": {
+      "bytes": 4194304,
+      "sha256": "8d23bcacf65b0d66cacd615058d44d9e212adf192686bd7e7b7706a0ccc07a70",
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "layer_count": 117,
+      "factory_o_sc_diffs": 0,
+      "trained_w_sc_updated": 65,
+      "nan_count": 0
+    },
+    "SMALL_EYE": {
+      "bytes": 4194304,
+      "sha256": "c4cf66cb417b1c63d698dcca19a8dc34930f8a8a2c837ccd9e5f6d6f86ad283e",
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "layer_count": 117,
+      "factory_o_sc_diffs": 0,
+      "trained_w_sc_updated": 65,
+      "nan_count": 0
+    },
+    "WILDLIFE": {
+      "bytes": 4194304,
+      "sha256": "bfdad78574d3f535e2405b0cbc437d7dc9a868e22d164f200e505c590f824864",
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "layer_count": 117,
+      "factory_o_sc_diffs": 0,
+      "trained_w_sc_updated": 65,
+      "nan_count": 0
+    },
+    "VEHICLE": {
+      "bytes": 4194304,
+      "sha256": "77943b85a5118165569e4b3e5521bc73104bb1a3e03481cb9668a44ff2fcffe7",
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "layer_count": 117,
+      "factory_o_sc_diffs": 0,
+      "trained_w_sc_updated": 65,
+      "nan_count": 0
+    }
+  },
+  "evals": {
+    "HUMAN_EYE_coco_sharp": {
+      "binary": "HUMAN_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.6,
+        3.2,
+        6.0,
+        11.0,
+        22.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 70.2,
+          "box_recall": 30.3,
+          "precision": 91.1,
+          "mAP50": 37.8,
+          "fp_per_img": 0.115,
+          "mean_conf": 0.696,
+          "mean_ctr_err_px": 9.85
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 59.7,
+          "box_recall": 40.1,
+          "precision": 75.0,
+          "mAP50": 36.8,
+          "fp_per_img": 0.319,
+          "mean_conf": 0.699,
+          "mean_ctr_err_px": 4.64
+        },
+        "person_head": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 61.3,
+          "box_recall": 42.5,
+          "precision": 74.4,
+          "mAP50": 39.9,
+          "fp_per_img": 0.35,
+          "mean_conf": 0.721,
+          "mean_ctr_err_px": 4.45
+        },
+        "tight_eye": {
+          "gt_boxes": 752,
+          "img_count": 399,
+          "img_hit_rate": 26.8,
+          "box_recall": 16.8,
+          "precision": 74.6,
+          "mAP50": 13.6,
+          "fp_per_img": 0.108,
+          "mean_conf": 0.661,
+          "mean_ctr_err_px": 4.28
+        },
+        "profile_face": {
+          "gt_boxes": 390,
+          "img_count": 248,
+          "img_hit_rate": 9.3,
+          "box_recall": 6.4,
+          "precision": 78.1,
+          "mAP50": 11.6,
+          "fp_per_img": 0.028,
+          "mean_conf": 0.608,
+          "mean_ctr_err_px": 6.63
+        },
+        "small_eye": {
+          "gt_boxes": 1574,
+          "img_count": 466,
+          "img_hit_rate": 26.2,
+          "box_recall": 12.5,
+          "precision": 56.2,
+          "mAP50": 9.4,
+          "fp_per_img": 0.328,
+          "mean_conf": 0.601,
+          "mean_ctr_err_px": 2.96
+        }
+      }
+    },
+    "HUMAN_EYE_coco_defocus": {
+      "binary": "HUMAN_EYE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.6,
+        3.2,
+        6.0,
+        11.0,
+        22.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 61.7,
+          "box_recall": 23.8,
+          "precision": 92.4,
+          "mAP50": 31.6,
+          "fp_per_img": 0.077,
+          "mean_conf": 0.68,
+          "mean_ctr_err_px": 10.99
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 48.5,
+          "box_recall": 28.7,
+          "precision": 77.3,
+          "mAP50": 29.2,
+          "fp_per_img": 0.201,
+          "mean_conf": 0.677,
+          "mean_ctr_err_px": 5.76
+        },
+        "person_head": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 51.4,
+          "box_recall": 31.5,
+          "precision": 76.3,
+          "mAP50": 31.0,
+          "fp_per_img": 0.234,
+          "mean_conf": 0.693,
+          "mean_ctr_err_px": 5.62
+        },
+        "tight_eye": {
+          "gt_boxes": 752,
+          "img_count": 399,
+          "img_hit_rate": 20.8,
+          "box_recall": 12.4,
+          "precision": 77.5,
+          "mAP50": 11.0,
+          "fp_per_img": 0.068,
+          "mean_conf": 0.646,
+          "mean_ctr_err_px": 4.69
+        },
+        "profile_face": {
+          "gt_boxes": 390,
+          "img_count": 248,
+          "img_hit_rate": 4.8,
+          "box_recall": 3.3,
+          "precision": 86.7,
+          "mAP50": 7.2,
+          "fp_per_img": 0.008,
+          "mean_conf": 0.565,
+          "mean_ctr_err_px": 7.47
+        },
+        "small_eye": {
+          "gt_boxes": 1574,
+          "img_count": 466,
+          "img_hit_rate": 12.4,
+          "box_recall": 5.0,
+          "precision": 48.4,
+          "mAP50": 5.3,
+          "fp_per_img": 0.178,
+          "mean_conf": 0.572,
+          "mean_ctr_err_px": 3.4
+        }
+      }
+    },
+    "HUMAN_EYE_coco_lowlight": {
+      "binary": "HUMAN_EYE.BIN",
+      "degrade": "lowlight",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.6,
+        3.2,
+        6.0,
+        11.0,
+        22.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 57.7,
+          "box_recall": 21.1,
+          "precision": 91.6,
+          "mAP50": 29.3,
+          "fp_per_img": 0.075,
+          "mean_conf": 0.668,
+          "mean_ctr_err_px": 12.06
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 44.0,
+          "box_recall": 25.0,
+          "precision": 72.2,
+          "mAP50": 25.6,
+          "fp_per_img": 0.23,
+          "mean_conf": 0.666,
+          "mean_ctr_err_px": 5.98
+        },
+        "person_head": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 47.1,
+          "box_recall": 27.9,
+          "precision": 72.3,
+          "mAP50": 27.3,
+          "fp_per_img": 0.256,
+          "mean_conf": 0.683,
+          "mean_ctr_err_px": 5.91
+        },
+        "tight_eye": {
+          "gt_boxes": 752,
+          "img_count": 399,
+          "img_hit_rate": 14.0,
+          "box_recall": 8.5,
+          "precision": 76.2,
+          "mAP50": 7.3,
+          "fp_per_img": 0.05,
+          "mean_conf": 0.632,
+          "mean_ctr_err_px": 4.91
+        },
+        "profile_face": {
+          "gt_boxes": 390,
+          "img_count": 248,
+          "img_hit_rate": 1.6,
+          "box_recall": 1.0,
+          "precision": 66.7,
+          "mAP50": 5.5,
+          "fp_per_img": 0.008,
+          "mean_conf": 0.549,
+          "mean_ctr_err_px": 7.72
+        },
+        "small_eye": {
+          "gt_boxes": 1574,
+          "img_count": 466,
+          "img_hit_rate": 12.7,
+          "box_recall": 5.5,
+          "precision": 50.0,
+          "mAP50": 5.1,
+          "fp_per_img": 0.187,
+          "mean_conf": 0.574,
+          "mean_ctr_err_px": 3.28
+        }
+      }
+    },
+    "HUMAN_EYE_coco_small": {
+      "binary": "HUMAN_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": true,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.6,
+        3.2,
+        6.0,
+        11.0,
+        22.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1650,
+          "img_count": 368,
+          "img_hit_rate": 18.2,
+          "box_recall": 5.8,
+          "precision": 17.2,
+          "mAP50": 4.1,
+          "fp_per_img": 1.245,
+          "mean_conf": 0.586,
+          "mean_ctr_err_px": 4.34
+        },
+        "person_face_eye": {
+          "gt_boxes": 1160,
+          "img_count": 461,
+          "img_hit_rate": 46.9,
+          "box_recall": 30.3,
+          "precision": 59.0,
+          "mAP50": 19.7,
+          "fp_per_img": 0.531,
+          "mean_conf": 0.654,
+          "mean_ctr_err_px": 3.55
+        },
+        "person_head": {
+          "gt_boxes": 1131,
+          "img_count": 447,
+          "img_hit_rate": 47.4,
+          "box_recall": 31.6,
+          "precision": 57.2,
+          "mAP50": 20.4,
+          "fp_per_img": 0.597,
+          "mean_conf": 0.672,
+          "mean_ctr_err_px": 3.27
+        },
+        "tight_eye": {
+          "gt_boxes": 737,
+          "img_count": 385,
+          "img_hit_rate": 24.4,
+          "box_recall": 15.3,
+          "precision": 72.9,
+          "mAP50": 11.9,
+          "fp_per_img": 0.109,
+          "mean_conf": 0.646,
+          "mean_ctr_err_px": 3.9
+        },
+        "profile_face": {
+          "gt_boxes": 362,
+          "img_count": 229,
+          "img_hit_rate": 2.6,
+          "box_recall": 1.7,
+          "precision": 37.5,
+          "mAP50": 5.0,
+          "fp_per_img": 0.044,
+          "mean_conf": 0.633,
+          "mean_ctr_err_px": 5.11
+        },
+        "small_eye": {
+          "gt_boxes": 1574,
+          "img_count": 466,
+          "img_hit_rate": 26.2,
+          "box_recall": 12.5,
+          "precision": 56.2,
+          "mAP50": 9.4,
+          "fp_per_img": 0.328,
+          "mean_conf": 0.601,
+          "mean_ctr_err_px": 2.96
+        }
+      }
+    },
+    "HUMAN_EYE_wider_sharp": {
+      "binary": "HUMAN_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.6,
+        3.2,
+        6.0,
+        11.0,
+        22.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 600,
+      "groups": {
+        "person_face_eye": {
+          "gt_boxes": 6638,
+          "img_count": 600,
+          "img_hit_rate": 74.7,
+          "box_recall": 19.2,
+          "precision": 71.1,
+          "mAP50": 11.4,
+          "fp_per_img": 0.865,
+          "mean_conf": 0.707,
+          "mean_ctr_err_px": 3.94
+        }
+      }
+    },
+    "SMALL_EYE_coco_sharp": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 68.7,
+          "box_recall": 29.6,
+          "precision": 90.4,
+          "mAP50": 35.5,
+          "fp_per_img": 0.123,
+          "mean_conf": 0.73,
+          "mean_ctr_err_px": 10.4
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 52.9,
+          "box_recall": 32.5,
+          "precision": 65.6,
+          "mAP50": 29.4,
+          "fp_per_img": 0.406,
+          "mean_conf": 0.687,
+          "mean_ctr_err_px": 5.54
+        },
+        "mammal": {
+          "gt_boxes": 501,
+          "img_count": 193,
+          "img_hit_rate": 70.5,
+          "box_recall": 35.1,
+          "precision": 96.7,
+          "mAP50": 50.3,
+          "fp_per_img": 0.031,
+          "mean_conf": 0.682,
+          "mean_ctr_err_px": 12.64
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 29.0,
+          "box_recall": 10.9,
+          "precision": 84.6,
+          "mAP50": 20.7,
+          "fp_per_img": 0.065,
+          "mean_conf": 0.781,
+          "mean_ctr_err_px": 8.35
+        }
+      }
+    },
+    "SMALL_EYE_coco_defocus": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 56.2,
+          "box_recall": 21.9,
+          "precision": 93.4,
+          "mAP50": 28.3,
+          "fp_per_img": 0.061,
+          "mean_conf": 0.693,
+          "mean_ctr_err_px": 11.81
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 37.5,
+          "box_recall": 20.3,
+          "precision": 67.5,
+          "mAP50": 19.7,
+          "fp_per_img": 0.234,
+          "mean_conf": 0.668,
+          "mean_ctr_err_px": 6.92
+        },
+        "mammal": {
+          "gt_boxes": 501,
+          "img_count": 193,
+          "img_hit_rate": 56.5,
+          "box_recall": 25.0,
+          "precision": 97.7,
+          "mAP50": 37.8,
+          "fp_per_img": 0.016,
+          "mean_conf": 0.642,
+          "mean_ctr_err_px": 15.87
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 25.8,
+          "box_recall": 8.9,
+          "precision": 100.0,
+          "mAP50": 17.1,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.726,
+          "mean_ctr_err_px": 9.43
+        }
+      }
+    },
+    "SMALL_EYE_coco_lowlight": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "lowlight",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 50.9,
+          "box_recall": 19.0,
+          "precision": 90.5,
+          "mAP50": 24.5,
+          "fp_per_img": 0.078,
+          "mean_conf": 0.681,
+          "mean_ctr_err_px": 12.19
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 31.9,
+          "box_recall": 17.2,
+          "precision": 71.1,
+          "mAP50": 18.3,
+          "fp_per_img": 0.167,
+          "mean_conf": 0.646,
+          "mean_ctr_err_px": 6.79
+        },
+        "mammal": {
+          "gt_boxes": 501,
+          "img_count": 193,
+          "img_hit_rate": 41.5,
+          "box_recall": 16.8,
+          "precision": 94.4,
+          "mAP50": 32.9,
+          "fp_per_img": 0.026,
+          "mean_conf": 0.655,
+          "mean_ctr_err_px": 17.76
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 19.4,
+          "box_recall": 5.9,
+          "precision": 100.0,
+          "mAP50": 17.2,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.765,
+          "mean_ctr_err_px": 11.18
+        }
+      }
+    },
+    "SMALL_EYE_coco_small": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": true,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1650,
+          "img_count": 368,
+          "img_hit_rate": 18.8,
+          "box_recall": 6.2,
+          "precision": 18.0,
+          "mAP50": 3.5,
+          "fp_per_img": 1.277,
+          "mean_conf": 0.622,
+          "mean_ctr_err_px": 4.48
+        },
+        "person_face_eye": {
+          "gt_boxes": 1160,
+          "img_count": 461,
+          "img_hit_rate": 38.6,
+          "box_recall": 22.3,
+          "precision": 53.7,
+          "mAP50": 15.1,
+          "fp_per_img": 0.484,
+          "mean_conf": 0.638,
+          "mean_ctr_err_px": 3.81
+        },
+        "mammal": {
+          "gt_boxes": 200,
+          "img_count": 47,
+          "img_hit_rate": 14.9,
+          "box_recall": 5.0,
+          "precision": 20.0,
+          "mAP50": 7.8,
+          "fp_per_img": 0.851,
+          "mean_conf": 0.563,
+          "mean_ctr_err_px": 4.19
+        },
+        "bird": {
+          "gt_boxes": 81,
+          "img_count": 18,
+          "img_hit_rate": 0.0,
+          "box_recall": 0.0,
+          "precision": 0.0,
+          "mAP50": 4.3,
+          "fp_per_img": 0.222,
+          "mean_conf": 0.0,
+          "mean_ctr_err_px": 0.0
+        }
+      }
+    },
+    "SMALL_EYE_wider_sharp": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 600,
+      "groups": {
+        "person_face_eye": {
+          "gt_boxes": 6638,
+          "img_count": 600,
+          "img_hit_rate": 68.2,
+          "box_recall": 13.8,
+          "precision": 71.3,
+          "mAP50": 9.0,
+          "fp_per_img": 0.613,
+          "mean_conf": 0.699,
+          "mean_ctr_err_px": 4.62
+        }
+      }
+    },
+    "SMALL_EYE_voc_sharp": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 74.9,
+          "box_recall": 52.7,
+          "precision": 97.2,
+          "mAP50": 62.4,
+          "fp_per_img": 0.034,
+          "mean_conf": 0.737,
+          "mean_ctr_err_px": 12.59
+        },
+        "mammal": {
+          "gt_boxes": 409,
+          "img_count": 298,
+          "img_hit_rate": 81.2,
+          "box_recall": 67.7,
+          "precision": 97.9,
+          "mAP50": 78.5,
+          "fp_per_img": 0.02,
+          "mean_conf": 0.727,
+          "mean_ctr_err_px": 10.98
+        },
+        "bird": {
+          "gt_boxes": 96,
+          "img_count": 62,
+          "img_hit_rate": 77.4,
+          "box_recall": 52.1,
+          "precision": 100.0,
+          "mAP50": 71.5,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.815,
+          "mean_ctr_err_px": 12.3
+        }
+      }
+    },
+    "SMALL_EYE_voc_defocus": {
+      "binary": "SMALL_EYE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        1.5,
+        3.0,
+        6.0,
+        10.0,
+        18.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 62.7,
+          "box_recall": 41.3,
+          "precision": 95.1,
+          "mAP50": 50.4,
+          "fp_per_img": 0.048,
+          "mean_conf": 0.707,
+          "mean_ctr_err_px": 14.66
+        },
+        "mammal": {
+          "gt_boxes": 409,
+          "img_count": 298,
+          "img_hit_rate": 67.4,
+          "box_recall": 52.1,
+          "precision": 98.6,
+          "mAP50": 67.3,
+          "fp_per_img": 0.01,
+          "mean_conf": 0.697,
+          "mean_ctr_err_px": 13.59
+        },
+        "bird": {
+          "gt_boxes": 96,
+          "img_count": 62,
+          "img_hit_rate": 67.7,
+          "box_recall": 44.8,
+          "precision": 100.0,
+          "mAP50": 62.8,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.796,
+          "mean_ctr_err_px": 12.2
+        }
+      }
+    },
+    "ALL_SUBJECTS_coco_sharp": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 67.9,
+          "box_recall": 29.7,
+          "precision": 89.7,
+          "mAP50": 33.9,
+          "fp_per_img": 0.134,
+          "mean_conf": 0.737,
+          "mean_ctr_err_px": 10.71
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 49.3,
+          "box_recall": 29.7,
+          "precision": 81.5,
+          "mAP50": 27.0,
+          "fp_per_img": 0.16,
+          "mean_conf": 0.706,
+          "mean_ctr_err_px": 6.44
+        },
+        "cat_dog_mammal": {
+          "gt_boxes": 501,
+          "img_count": 193,
+          "img_hit_rate": 67.9,
+          "box_recall": 32.3,
+          "precision": 87.1,
+          "mAP50": 42.1,
+          "fp_per_img": 0.124,
+          "mean_conf": 0.685,
+          "mean_ctr_err_px": 13.5
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 29.0,
+          "box_recall": 10.9,
+          "precision": 57.9,
+          "mAP50": 14.4,
+          "fp_per_img": 0.258,
+          "mean_conf": 0.752,
+          "mean_ctr_err_px": 7.87
+        },
+        "car_bus_truck": {
+          "gt_boxes": 711,
+          "img_count": 201,
+          "img_hit_rate": 32.8,
+          "box_recall": 11.5,
+          "precision": 71.3,
+          "mAP50": 16.0,
+          "fp_per_img": 0.164,
+          "mean_conf": 0.719,
+          "mean_ctr_err_px": 10.89
+        },
+        "motorbike_bike": {
+          "gt_boxes": 146,
+          "img_count": 68,
+          "img_hit_rate": 51.5,
+          "box_recall": 28.1,
+          "precision": 63.1,
+          "mAP50": 31.3,
+          "fp_per_img": 0.353,
+          "mean_conf": 0.697,
+          "mean_ctr_err_px": 13.73
+        },
+        "airplane": {
+          "gt_boxes": 50,
+          "img_count": 29,
+          "img_hit_rate": 62.1,
+          "box_recall": 36.0,
+          "precision": 85.7,
+          "mAP50": 41.3,
+          "fp_per_img": 0.103,
+          "mean_conf": 0.759,
+          "mean_ctr_err_px": 12.57
+        },
+        "train": {
+          "gt_boxes": 48,
+          "img_count": 42,
+          "img_hit_rate": 85.7,
+          "box_recall": 75.0,
+          "precision": 92.3,
+          "mAP50": 75.7,
+          "fp_per_img": 0.071,
+          "mean_conf": 0.801,
+          "mean_ctr_err_px": 13.73
+        }
+      }
+    },
+    "ALL_SUBJECTS_coco_defocus": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 56.7,
+          "box_recall": 22.4,
+          "precision": 90.6,
+          "mAP50": 28.0,
+          "fp_per_img": 0.091,
+          "mean_conf": 0.706,
+          "mean_ctr_err_px": 12.57
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 38.4,
+          "box_recall": 20.8,
+          "precision": 81.3,
+          "mAP50": 19.0,
+          "fp_per_img": 0.114,
+          "mean_conf": 0.677,
+          "mean_ctr_err_px": 7.67
+        },
+        "cat_dog_mammal": {
+          "gt_boxes": 501,
+          "img_count": 193,
+          "img_hit_rate": 50.8,
+          "box_recall": 21.4,
+          "precision": 86.3,
+          "mAP50": 32.1,
+          "fp_per_img": 0.088,
+          "mean_conf": 0.646,
+          "mean_ctr_err_px": 16.15
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 29.0,
+          "box_recall": 9.9,
+          "precision": 62.5,
+          "mAP50": 10.7,
+          "fp_per_img": 0.194,
+          "mean_conf": 0.693,
+          "mean_ctr_err_px": 8.84
+        },
+        "car_bus_truck": {
+          "gt_boxes": 711,
+          "img_count": 201,
+          "img_hit_rate": 26.4,
+          "box_recall": 8.4,
+          "precision": 68.2,
+          "mAP50": 10.1,
+          "fp_per_img": 0.139,
+          "mean_conf": 0.69,
+          "mean_ctr_err_px": 13.94
+        },
+        "motorbike_bike": {
+          "gt_boxes": 146,
+          "img_count": 68,
+          "img_hit_rate": 35.3,
+          "box_recall": 19.9,
+          "precision": 61.7,
+          "mAP50": 21.1,
+          "fp_per_img": 0.265,
+          "mean_conf": 0.692,
+          "mean_ctr_err_px": 17.86
+        },
+        "airplane": {
+          "gt_boxes": 50,
+          "img_count": 29,
+          "img_hit_rate": 48.3,
+          "box_recall": 28.0,
+          "precision": 82.4,
+          "mAP50": 28.6,
+          "fp_per_img": 0.103,
+          "mean_conf": 0.756,
+          "mean_ctr_err_px": 14.74
+        },
+        "train": {
+          "gt_boxes": 48,
+          "img_count": 42,
+          "img_hit_rate": 73.8,
+          "box_recall": 64.6,
+          "precision": 93.9,
+          "mAP50": 74.0,
+          "fp_per_img": 0.048,
+          "mean_conf": 0.76,
+          "mean_ctr_err_px": 13.41
+        }
+      }
+    },
+    "ALL_SUBJECTS_coco_lowlight": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "lowlight",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 53.4,
+          "box_recall": 20.1,
+          "precision": 89.9,
+          "mAP50": 24.8,
+          "fp_per_img": 0.089,
+          "mean_conf": 0.692,
+          "mean_ctr_err_px": 13.88
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 32.8,
+          "box_recall": 17.7,
+          "precision": 81.6,
+          "mAP50": 17.8,
+          "fp_per_img": 0.096,
+          "mean_conf": 0.656,
+          "mean_ctr_err_px": 7.07
+        },
+        "cat_dog_mammal": {
+          "gt_boxes": 501,
+          "img_count": 193,
+          "img_hit_rate": 43.5,
+          "box_recall": 18.2,
+          "precision": 82.7,
+          "mAP50": 31.6,
+          "fp_per_img": 0.098,
+          "mean_conf": 0.644,
+          "mean_ctr_err_px": 17.1
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 25.8,
+          "box_recall": 7.9,
+          "precision": 57.1,
+          "mAP50": 9.8,
+          "fp_per_img": 0.194,
+          "mean_conf": 0.742,
+          "mean_ctr_err_px": 10.66
+        },
+        "car_bus_truck": {
+          "gt_boxes": 711,
+          "img_count": 201,
+          "img_hit_rate": 23.4,
+          "box_recall": 7.6,
+          "precision": 76.1,
+          "mAP50": 10.5,
+          "fp_per_img": 0.085,
+          "mean_conf": 0.672,
+          "mean_ctr_err_px": 12.2
+        },
+        "motorbike_bike": {
+          "gt_boxes": 146,
+          "img_count": 68,
+          "img_hit_rate": 33.8,
+          "box_recall": 18.5,
+          "precision": 75.0,
+          "mAP50": 23.0,
+          "fp_per_img": 0.132,
+          "mean_conf": 0.69,
+          "mean_ctr_err_px": 17.62
+        },
+        "airplane": {
+          "gt_boxes": 50,
+          "img_count": 29,
+          "img_hit_rate": 31.0,
+          "box_recall": 18.0,
+          "precision": 69.2,
+          "mAP50": 26.8,
+          "fp_per_img": 0.138,
+          "mean_conf": 0.793,
+          "mean_ctr_err_px": 9.32
+        },
+        "train": {
+          "gt_boxes": 48,
+          "img_count": 42,
+          "img_hit_rate": 69.0,
+          "box_recall": 60.4,
+          "precision": 96.7,
+          "mAP50": 68.0,
+          "fp_per_img": 0.024,
+          "mean_conf": 0.735,
+          "mean_ctr_err_px": 15.82
+        }
+      }
+    },
+    "ALL_SUBJECTS_coco_small": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "sharp",
+      "small_only": true,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1650,
+          "img_count": 368,
+          "img_hit_rate": 20.4,
+          "box_recall": 6.8,
+          "precision": 19.0,
+          "mAP50": 2.8,
+          "fp_per_img": 1.299,
+          "mean_conf": 0.629,
+          "mean_ctr_err_px": 5.33
+        },
+        "person_face_eye": {
+          "gt_boxes": 1160,
+          "img_count": 461,
+          "img_hit_rate": 33.4,
+          "box_recall": 18.5,
+          "precision": 59.6,
+          "mAP50": 10.7,
+          "fp_per_img": 0.317,
+          "mean_conf": 0.652,
+          "mean_ctr_err_px": 4.29
+        },
+        "cat_dog_mammal": {
+          "gt_boxes": 200,
+          "img_count": 47,
+          "img_hit_rate": 6.4,
+          "box_recall": 3.0,
+          "precision": 12.0,
+          "mAP50": 5.9,
+          "fp_per_img": 0.936,
+          "mean_conf": 0.55,
+          "mean_ctr_err_px": 5.07
+        },
+        "bird": {
+          "gt_boxes": 81,
+          "img_count": 18,
+          "img_hit_rate": 0.0,
+          "box_recall": 0.0,
+          "precision": 0.0,
+          "mAP50": 3.2,
+          "fp_per_img": 0.444,
+          "mean_conf": 0.0,
+          "mean_ctr_err_px": 0.0
+        },
+        "car_bus_truck": {
+          "gt_boxes": 517,
+          "img_count": 146,
+          "img_hit_rate": 2.1,
+          "box_recall": 1.0,
+          "precision": 6.5,
+          "mAP50": 1.6,
+          "fp_per_img": 0.493,
+          "mean_conf": 0.639,
+          "mean_ctr_err_px": 3.43
+        },
+        "motorbike_bike": {
+          "gt_boxes": 67,
+          "img_count": 31,
+          "img_hit_rate": 9.7,
+          "box_recall": 4.5,
+          "precision": 9.4,
+          "mAP50": 3.5,
+          "fp_per_img": 0.935,
+          "mean_conf": 0.631,
+          "mean_ctr_err_px": 6.24
+        },
+        "airplane": {
+          "gt_boxes": 27,
+          "img_count": 13,
+          "img_hit_rate": 30.8,
+          "box_recall": 14.8,
+          "precision": 57.1,
+          "mAP50": 17.9,
+          "fp_per_img": 0.231,
+          "mean_conf": 0.64,
+          "mean_ctr_err_px": 7.08
+        },
+        "train": {
+          "gt_boxes": 3,
+          "img_count": 2,
+          "img_hit_rate": 0.0,
+          "box_recall": 0.0,
+          "precision": 0.0,
+          "mAP50": 11.1,
+          "fp_per_img": 1.0,
+          "mean_conf": 0.0,
+          "mean_ctr_err_px": 0.0
+        }
+      }
+    },
+    "ALL_SUBJECTS_wider_sharp": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 600,
+      "groups": {
+        "person_face_eye": {
+          "gt_boxes": 6638,
+          "img_count": 600,
+          "img_hit_rate": 58.5,
+          "box_recall": 10.2,
+          "precision": 75.7,
+          "mAP50": 5.9,
+          "fp_per_img": 0.362,
+          "mean_conf": 0.722,
+          "mean_ctr_err_px": 5.54
+        }
+      }
+    },
+    "ALL_SUBJECTS_voc_sharp": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 75.6,
+          "box_recall": 52.1,
+          "precision": 97.0,
+          "mAP50": 60.4,
+          "fp_per_img": 0.036,
+          "mean_conf": 0.747,
+          "mean_ctr_err_px": 13.1
+        },
+        "cat_dog_mammal": {
+          "gt_boxes": 409,
+          "img_count": 298,
+          "img_hit_rate": 80.5,
+          "box_recall": 66.5,
+          "precision": 88.9,
+          "mAP50": 73.8,
+          "fp_per_img": 0.114,
+          "mean_conf": 0.72,
+          "mean_ctr_err_px": 11.19
+        },
+        "bird": {
+          "gt_boxes": 96,
+          "img_count": 62,
+          "img_hit_rate": 77.4,
+          "box_recall": 52.1,
+          "precision": 83.3,
+          "mAP50": 53.6,
+          "fp_per_img": 0.161,
+          "mean_conf": 0.805,
+          "mean_ctr_err_px": 12.91
+        },
+        "car_bus_truck": {
+          "gt_boxes": 314,
+          "img_count": 196,
+          "img_hit_rate": 81.1,
+          "box_recall": 57.0,
+          "precision": 92.3,
+          "mAP50": 68.3,
+          "fp_per_img": 0.077,
+          "mean_conf": 0.749,
+          "mean_ctr_err_px": 8.65
+        },
+        "motorbike_bike": {
+          "gt_boxes": 151,
+          "img_count": 100,
+          "img_hit_rate": 79.0,
+          "box_recall": 60.3,
+          "precision": 91.9,
+          "mAP50": 67.4,
+          "fp_per_img": 0.08,
+          "mean_conf": 0.77,
+          "mean_ctr_err_px": 13.17
+        },
+        "airplane": {
+          "gt_boxes": 76,
+          "img_count": 55,
+          "img_hit_rate": 80.0,
+          "box_recall": 59.2,
+          "precision": 90.0,
+          "mAP50": 66.1,
+          "fp_per_img": 0.091,
+          "mean_conf": 0.817,
+          "mean_ctr_err_px": 8.63
+        },
+        "train": {
+          "gt_boxes": 65,
+          "img_count": 58,
+          "img_hit_rate": 67.2,
+          "box_recall": 60.0,
+          "precision": 90.7,
+          "mAP50": 71.5,
+          "fp_per_img": 0.069,
+          "mean_conf": 0.795,
+          "mean_ctr_err_px": 14.48
+        }
+      }
+    },
+    "ALL_SUBJECTS_voc_defocus": {
+      "binary": "ALL_SUBJECTS.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 63.8,
+          "box_recall": 42.1,
+          "precision": 95.2,
+          "mAP50": 50.3,
+          "fp_per_img": 0.048,
+          "mean_conf": 0.722,
+          "mean_ctr_err_px": 14.54
+        },
+        "cat_dog_mammal": {
+          "gt_boxes": 409,
+          "img_count": 298,
+          "img_hit_rate": 66.1,
+          "box_recall": 50.1,
+          "precision": 90.7,
+          "mAP50": 63.7,
+          "fp_per_img": 0.07,
+          "mean_conf": 0.69,
+          "mean_ctr_err_px": 14.11
+        },
+        "bird": {
+          "gt_boxes": 96,
+          "img_count": 62,
+          "img_hit_rate": 67.7,
+          "box_recall": 45.8,
+          "precision": 81.5,
+          "mAP50": 50.3,
+          "fp_per_img": 0.161,
+          "mean_conf": 0.787,
+          "mean_ctr_err_px": 14.26
+        },
+        "car_bus_truck": {
+          "gt_boxes": 314,
+          "img_count": 196,
+          "img_hit_rate": 75.0,
+          "box_recall": 51.3,
+          "precision": 90.4,
+          "mAP50": 58.1,
+          "fp_per_img": 0.087,
+          "mean_conf": 0.725,
+          "mean_ctr_err_px": 10.11
+        },
+        "motorbike_bike": {
+          "gt_boxes": 151,
+          "img_count": 100,
+          "img_hit_rate": 70.0,
+          "box_recall": 50.3,
+          "precision": 91.6,
+          "mAP50": 58.5,
+          "fp_per_img": 0.07,
+          "mean_conf": 0.735,
+          "mean_ctr_err_px": 14.42
+        },
+        "airplane": {
+          "gt_boxes": 76,
+          "img_count": 55,
+          "img_hit_rate": 74.5,
+          "box_recall": 53.9,
+          "precision": 91.1,
+          "mAP50": 62.2,
+          "fp_per_img": 0.073,
+          "mean_conf": 0.791,
+          "mean_ctr_err_px": 11.41
+        },
+        "train": {
+          "gt_boxes": 65,
+          "img_count": 58,
+          "img_hit_rate": 58.6,
+          "box_recall": 52.3,
+          "precision": 94.4,
+          "mAP50": 64.8,
+          "fp_per_img": 0.034,
+          "mean_conf": 0.74,
+          "mean_ctr_err_px": 16.81
+        }
+      }
+    },
+    "WILDLIFE_coco_sharp": {
+      "binary": "WILDLIFE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 69.9,
+          "box_recall": 29.5,
+          "precision": 93.4,
+          "mAP50": 35.1,
+          "fp_per_img": 0.082,
+          "mean_conf": 0.74,
+          "mean_ctr_err_px": 10.8
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 48.1,
+          "box_recall": 28.9,
+          "precision": 86.2,
+          "mAP50": 28.3,
+          "fp_per_img": 0.111,
+          "mean_conf": 0.709,
+          "mean_ctr_err_px": 5.57
+        },
+        "dog_mammal": {
+          "gt_boxes": 443,
+          "img_count": 145,
+          "img_hit_rate": 69.0,
+          "box_recall": 33.4,
+          "precision": 93.1,
+          "mAP50": 44.2,
+          "fp_per_img": 0.076,
+          "mean_conf": 0.699,
+          "mean_ctr_err_px": 11.99
+        },
+        "cat": {
+          "gt_boxes": 58,
+          "img_count": 52,
+          "img_hit_rate": 84.6,
+          "box_recall": 81.0,
+          "precision": 94.0,
+          "mAP50": 80.7,
+          "fp_per_img": 0.058,
+          "mean_conf": 0.784,
+          "mean_ctr_err_px": 12.53
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 32.3,
+          "box_recall": 11.9,
+          "precision": 85.7,
+          "mAP50": 21.6,
+          "fp_per_img": 0.065,
+          "mean_conf": 0.771,
+          "mean_ctr_err_px": 6.51
+        }
+      }
+    },
+    "WILDLIFE_coco_defocus": {
+      "binary": "WILDLIFE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 57.2,
+          "box_recall": 21.5,
+          "precision": 94.0,
+          "mAP50": 28.6,
+          "fp_per_img": 0.054,
+          "mean_conf": 0.71,
+          "mean_ctr_err_px": 12.0
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 36.9,
+          "box_recall": 19.9,
+          "precision": 84.3,
+          "mAP50": 20.5,
+          "fp_per_img": 0.089,
+          "mean_conf": 0.691,
+          "mean_ctr_err_px": 7.24
+        },
+        "dog_mammal": {
+          "gt_boxes": 443,
+          "img_count": 145,
+          "img_hit_rate": 56.6,
+          "box_recall": 22.6,
+          "precision": 95.2,
+          "mAP50": 35.5,
+          "fp_per_img": 0.034,
+          "mean_conf": 0.667,
+          "mean_ctr_err_px": 15.74
+        },
+        "cat": {
+          "gt_boxes": 58,
+          "img_count": 52,
+          "img_hit_rate": 71.2,
+          "box_recall": 69.0,
+          "precision": 95.2,
+          "mAP50": 77.5,
+          "fp_per_img": 0.038,
+          "mean_conf": 0.711,
+          "mean_ctr_err_px": 15.62
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 29.0,
+          "box_recall": 9.9,
+          "precision": 90.9,
+          "mAP50": 14.8,
+          "fp_per_img": 0.032,
+          "mean_conf": 0.743,
+          "mean_ctr_err_px": 6.86
+        }
+      }
+    },
+    "WILDLIFE_coco_lowlight": {
+      "binary": "WILDLIFE.BIN",
+      "degrade": "lowlight",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 55.0,
+          "box_recall": 19.9,
+          "precision": 93.0,
+          "mAP50": 26.4,
+          "fp_per_img": 0.058,
+          "mean_conf": 0.698,
+          "mean_ctr_err_px": 13.19
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 33.3,
+          "box_recall": 17.6,
+          "precision": 87.2,
+          "mAP50": 18.8,
+          "fp_per_img": 0.061,
+          "mean_conf": 0.675,
+          "mean_ctr_err_px": 6.87
+        },
+        "dog_mammal": {
+          "gt_boxes": 443,
+          "img_count": 145,
+          "img_hit_rate": 49.0,
+          "box_recall": 19.0,
+          "precision": 94.4,
+          "mAP50": 31.1,
+          "fp_per_img": 0.034,
+          "mean_conf": 0.647,
+          "mean_ctr_err_px": 15.35
+        },
+        "cat": {
+          "gt_boxes": 58,
+          "img_count": 52,
+          "img_hit_rate": 63.5,
+          "box_recall": 58.6,
+          "precision": 94.4,
+          "mAP50": 72.4,
+          "fp_per_img": 0.038,
+          "mean_conf": 0.721,
+          "mean_ctr_err_px": 20.18
+        },
+        "bird": {
+          "gt_boxes": 101,
+          "img_count": 31,
+          "img_hit_rate": 22.6,
+          "box_recall": 6.9,
+          "precision": 87.5,
+          "mAP50": 15.0,
+          "fp_per_img": 0.032,
+          "mean_conf": 0.754,
+          "mean_ctr_err_px": 9.49
+        }
+      }
+    },
+    "WILDLIFE_coco_small": {
+      "binary": "WILDLIFE.BIN",
+      "degrade": "sharp",
+      "small_only": true,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1650,
+          "img_count": 368,
+          "img_hit_rate": 19.0,
+          "box_recall": 5.9,
+          "precision": 18.5,
+          "mAP50": 3.3,
+          "fp_per_img": 1.163,
+          "mean_conf": 0.622,
+          "mean_ctr_err_px": 4.82
+        },
+        "person_face_eye": {
+          "gt_boxes": 1160,
+          "img_count": 461,
+          "img_hit_rate": 32.5,
+          "box_recall": 17.7,
+          "precision": 63.7,
+          "mAP50": 12.2,
+          "fp_per_img": 0.254,
+          "mean_conf": 0.644,
+          "mean_ctr_err_px": 4.02
+        },
+        "dog_mammal": {
+          "gt_boxes": 198,
+          "img_count": 45,
+          "img_hit_rate": 20.0,
+          "box_recall": 7.6,
+          "precision": 21.4,
+          "mAP50": 6.2,
+          "fp_per_img": 1.222,
+          "mean_conf": 0.625,
+          "mean_ctr_err_px": 4.24
+        },
+        "cat": {
+          "gt_boxes": 2,
+          "img_count": 2,
+          "img_hit_rate": 0.0,
+          "box_recall": 0.0,
+          "precision": 0.0,
+          "mAP50": 0.0,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.0,
+          "mean_ctr_err_px": 0.0
+        },
+        "bird": {
+          "gt_boxes": 81,
+          "img_count": 18,
+          "img_hit_rate": 5.6,
+          "box_recall": 1.2,
+          "precision": 20.0,
+          "mAP50": 4.5,
+          "fp_per_img": 0.222,
+          "mean_conf": 0.776,
+          "mean_ctr_err_px": 4.54
+        }
+      }
+    },
+    "WILDLIFE_voc_sharp": {
+      "binary": "WILDLIFE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 78.7,
+          "box_recall": 53.2,
+          "precision": 97.4,
+          "mAP50": 62.1,
+          "fp_per_img": 0.032,
+          "mean_conf": 0.749,
+          "mean_ctr_err_px": 12.61
+        },
+        "dog_mammal": {
+          "gt_boxes": 322,
+          "img_count": 223,
+          "img_hit_rate": 80.3,
+          "box_recall": 67.1,
+          "precision": 98.6,
+          "mAP50": 77.5,
+          "fp_per_img": 0.013,
+          "mean_conf": 0.756,
+          "mean_ctr_err_px": 10.15
+        },
+        "cat": {
+          "gt_boxes": 87,
+          "img_count": 80,
+          "img_hit_rate": 80.0,
+          "box_recall": 78.2,
+          "precision": 94.4,
+          "mAP50": 84.1,
+          "fp_per_img": 0.05,
+          "mean_conf": 0.826,
+          "mean_ctr_err_px": 9.55
+        },
+        "bird": {
+          "gt_boxes": 96,
+          "img_count": 62,
+          "img_hit_rate": 77.4,
+          "box_recall": 52.1,
+          "precision": 100.0,
+          "mAP50": 75.0,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.819,
+          "mean_ctr_err_px": 11.71
+        }
+      }
+    },
+    "WILDLIFE_voc_defocus": {
+      "binary": "WILDLIFE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 64.8,
+          "box_recall": 40.8,
+          "precision": 96.1,
+          "mAP50": 50.4,
+          "fp_per_img": 0.038,
+          "mean_conf": 0.723,
+          "mean_ctr_err_px": 14.5
+        },
+        "dog_mammal": {
+          "gt_boxes": 322,
+          "img_count": 223,
+          "img_hit_rate": 65.9,
+          "box_recall": 52.2,
+          "precision": 96.6,
+          "mAP50": 70.2,
+          "fp_per_img": 0.027,
+          "mean_conf": 0.696,
+          "mean_ctr_err_px": 12.52
+        },
+        "cat": {
+          "gt_boxes": 87,
+          "img_count": 80,
+          "img_hit_rate": 72.5,
+          "box_recall": 67.8,
+          "precision": 95.2,
+          "mAP50": 74.0,
+          "fp_per_img": 0.037,
+          "mean_conf": 0.795,
+          "mean_ctr_err_px": 14.34
+        },
+        "bird": {
+          "gt_boxes": 96,
+          "img_count": 62,
+          "img_hit_rate": 67.7,
+          "box_recall": 45.8,
+          "precision": 100.0,
+          "mAP50": 63.6,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.803,
+          "mean_ctr_err_px": 13.83
+        }
+      }
+    },
+    "VEHICLE_coco_sharp": {
+      "binary": "VEHICLE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 64.0,
+          "box_recall": 25.0,
+          "precision": 97.0,
+          "mAP50": 33.9,
+          "fp_per_img": 0.03,
+          "mean_conf": 0.695,
+          "mean_ctr_err_px": 11.13
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 49.5,
+          "box_recall": 28.9,
+          "precision": 84.2,
+          "mAP50": 28.3,
+          "fp_per_img": 0.13,
+          "mean_conf": 0.712,
+          "mean_ctr_err_px": 5.34
+        },
+        "car_bus_truck": {
+          "gt_boxes": 711,
+          "img_count": 201,
+          "img_hit_rate": 46.3,
+          "box_recall": 20.7,
+          "precision": 88.0,
+          "mAP50": 25.9,
+          "fp_per_img": 0.1,
+          "mean_conf": 0.742,
+          "mean_ctr_err_px": 8.44
+        },
+        "motorbike_bike": {
+          "gt_boxes": 146,
+          "img_count": 68,
+          "img_hit_rate": 58.8,
+          "box_recall": 37.7,
+          "precision": 93.2,
+          "mAP50": 36.3,
+          "fp_per_img": 0.059,
+          "mean_conf": 0.747,
+          "mean_ctr_err_px": 11.56
+        },
+        "airplane": {
+          "gt_boxes": 50,
+          "img_count": 29,
+          "img_hit_rate": 75.9,
+          "box_recall": 48.0,
+          "precision": 100.0,
+          "mAP50": 48.4,
+          "fp_per_img": 0.0,
+          "mean_conf": 0.745,
+          "mean_ctr_err_px": 14.61
+        },
+        "train": {
+          "gt_boxes": 48,
+          "img_count": 42,
+          "img_hit_rate": 88.1,
+          "box_recall": 77.1,
+          "precision": 90.2,
+          "mAP50": 76.2,
+          "fp_per_img": 0.095,
+          "mean_conf": 0.847,
+          "mean_ctr_err_px": 13.14
+        }
+      }
+    },
+    "VEHICLE_coco_defocus": {
+      "binary": "VEHICLE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 54.3,
+          "box_recall": 18.9,
+          "precision": 95.6,
+          "mAP50": 28.3,
+          "fp_per_img": 0.034,
+          "mean_conf": 0.672,
+          "mean_ctr_err_px": 12.63
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 40.1,
+          "box_recall": 21.3,
+          "precision": 83.5,
+          "mAP50": 21.7,
+          "fp_per_img": 0.101,
+          "mean_conf": 0.688,
+          "mean_ctr_err_px": 6.8
+        },
+        "car_bus_truck": {
+          "gt_boxes": 711,
+          "img_count": 201,
+          "img_hit_rate": 37.8,
+          "box_recall": 13.8,
+          "precision": 78.4,
+          "mAP50": 17.8,
+          "fp_per_img": 0.134,
+          "mean_conf": 0.738,
+          "mean_ctr_err_px": 9.17
+        },
+        "motorbike_bike": {
+          "gt_boxes": 146,
+          "img_count": 68,
+          "img_hit_rate": 41.2,
+          "box_recall": 22.6,
+          "precision": 91.7,
+          "mAP50": 27.0,
+          "fp_per_img": 0.044,
+          "mean_conf": 0.751,
+          "mean_ctr_err_px": 15.3
+        },
+        "airplane": {
+          "gt_boxes": 50,
+          "img_count": 29,
+          "img_hit_rate": 48.3,
+          "box_recall": 30.0,
+          "precision": 88.2,
+          "mAP50": 27.5,
+          "fp_per_img": 0.069,
+          "mean_conf": 0.752,
+          "mean_ctr_err_px": 16.24
+        },
+        "train": {
+          "gt_boxes": 48,
+          "img_count": 42,
+          "img_hit_rate": 73.8,
+          "box_recall": 64.6,
+          "precision": 86.1,
+          "mAP50": 70.0,
+          "fp_per_img": 0.119,
+          "mean_conf": 0.829,
+          "mean_ctr_err_px": 13.25
+        }
+      }
+    },
+    "VEHICLE_coco_lowlight": {
+      "binary": "VEHICLE.BIN",
+      "degrade": "lowlight",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 2961,
+          "img_count": 755,
+          "img_hit_rate": 49.1,
+          "box_recall": 16.0,
+          "precision": 94.4,
+          "mAP50": 25.0,
+          "fp_per_img": 0.037,
+          "mean_conf": 0.664,
+          "mean_ctr_err_px": 13.67
+        },
+        "person_face_eye": {
+          "gt_boxes": 1399,
+          "img_count": 586,
+          "img_hit_rate": 34.8,
+          "box_recall": 18.0,
+          "precision": 84.8,
+          "mAP50": 20.2,
+          "fp_per_img": 0.077,
+          "mean_conf": 0.672,
+          "mean_ctr_err_px": 7.45
+        },
+        "car_bus_truck": {
+          "gt_boxes": 711,
+          "img_count": 201,
+          "img_hit_rate": 33.3,
+          "box_recall": 12.1,
+          "precision": 84.3,
+          "mAP50": 15.7,
+          "fp_per_img": 0.08,
+          "mean_conf": 0.729,
+          "mean_ctr_err_px": 11.53
+        },
+        "motorbike_bike": {
+          "gt_boxes": 146,
+          "img_count": 68,
+          "img_hit_rate": 44.1,
+          "box_recall": 24.7,
+          "precision": 97.3,
+          "mAP50": 31.8,
+          "fp_per_img": 0.015,
+          "mean_conf": 0.734,
+          "mean_ctr_err_px": 16.89
+        },
+        "airplane": {
+          "gt_boxes": 50,
+          "img_count": 29,
+          "img_hit_rate": 37.9,
+          "box_recall": 22.0,
+          "precision": 84.6,
+          "mAP50": 26.7,
+          "fp_per_img": 0.069,
+          "mean_conf": 0.774,
+          "mean_ctr_err_px": 14.75
+        },
+        "train": {
+          "gt_boxes": 48,
+          "img_count": 42,
+          "img_hit_rate": 78.6,
+          "box_recall": 68.8,
+          "precision": 89.2,
+          "mAP50": 67.3,
+          "fp_per_img": 0.095,
+          "mean_conf": 0.786,
+          "mean_ctr_err_px": 13.54
+        }
+      }
+    },
+    "VEHICLE_coco_small": {
+      "binary": "VEHICLE.BIN",
+      "degrade": "sharp",
+      "small_only": true,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1650,
+          "img_count": 368,
+          "img_hit_rate": 13.0,
+          "box_recall": 3.6,
+          "precision": 15.6,
+          "mAP50": 2.8,
+          "fp_per_img": 0.883,
+          "mean_conf": 0.6,
+          "mean_ctr_err_px": 4.84
+        },
+        "person_face_eye": {
+          "gt_boxes": 1160,
+          "img_count": 461,
+          "img_hit_rate": 33.6,
+          "box_recall": 17.6,
+          "precision": 61.8,
+          "mAP50": 12.0,
+          "fp_per_img": 0.273,
+          "mean_conf": 0.65,
+          "mean_ctr_err_px": 4.05
+        },
+        "car_bus_truck": {
+          "gt_boxes": 517,
+          "img_count": 146,
+          "img_hit_rate": 19.9,
+          "box_recall": 7.5,
+          "precision": 32.5,
+          "mAP50": 4.7,
+          "fp_per_img": 0.555,
+          "mean_conf": 0.643,
+          "mean_ctr_err_px": 5.35
+        },
+        "motorbike_bike": {
+          "gt_boxes": 67,
+          "img_count": 31,
+          "img_hit_rate": 22.6,
+          "box_recall": 11.9,
+          "precision": 22.2,
+          "mAP50": 4.4,
+          "fp_per_img": 0.903,
+          "mean_conf": 0.611,
+          "mean_ctr_err_px": 6.73
+        },
+        "airplane": {
+          "gt_boxes": 27,
+          "img_count": 13,
+          "img_hit_rate": 30.8,
+          "box_recall": 18.5,
+          "precision": 62.5,
+          "mAP50": 15.7,
+          "fp_per_img": 0.231,
+          "mean_conf": 0.684,
+          "mean_ctr_err_px": 8.12
+        },
+        "train": {
+          "gt_boxes": 3,
+          "img_count": 2,
+          "img_hit_rate": 0.0,
+          "box_recall": 0.0,
+          "precision": 0.0,
+          "mAP50": 11.1,
+          "fp_per_img": 1.0,
+          "mean_conf": 0.0,
+          "mean_ctr_err_px": 0.0
+        }
+      }
+    },
+    "VEHICLE_voc_sharp": {
+      "binary": "VEHICLE.BIN",
+      "degrade": "sharp",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 68.6,
+          "box_recall": 45.5,
+          "precision": 98.0,
+          "mAP50": 59.1,
+          "fp_per_img": 0.021,
+          "mean_conf": 0.703,
+          "mean_ctr_err_px": 13.26
+        },
+        "car_bus_truck": {
+          "gt_boxes": 314,
+          "img_count": 196,
+          "img_hit_rate": 89.3,
+          "box_recall": 70.1,
+          "precision": 92.8,
+          "mAP50": 72.9,
+          "fp_per_img": 0.087,
+          "mean_conf": 0.834,
+          "mean_ctr_err_px": 7.64
+        },
+        "motorbike_bike": {
+          "gt_boxes": 151,
+          "img_count": 100,
+          "img_hit_rate": 86.0,
+          "box_recall": 72.2,
+          "precision": 95.6,
+          "mAP50": 74.3,
+          "fp_per_img": 0.05,
+          "mean_conf": 0.82,
+          "mean_ctr_err_px": 11.59
+        },
+        "airplane": {
+          "gt_boxes": 76,
+          "img_count": 55,
+          "img_hit_rate": 81.8,
+          "box_recall": 64.5,
+          "precision": 94.2,
+          "mAP50": 73.1,
+          "fp_per_img": 0.055,
+          "mean_conf": 0.824,
+          "mean_ctr_err_px": 8.31
+        },
+        "train": {
+          "gt_boxes": 65,
+          "img_count": 58,
+          "img_hit_rate": 77.6,
+          "box_recall": 70.8,
+          "precision": 88.5,
+          "mAP50": 75.6,
+          "fp_per_img": 0.103,
+          "mean_conf": 0.828,
+          "mean_ctr_err_px": 15.89
+        }
+      }
+    },
+    "VEHICLE_voc_defocus": {
+      "binary": "VEHICLE.BIN",
+      "degrade": "defocus",
+      "small_only": false,
+      "score_thresh": 0.5,
+      "ratios": [
+        0.5,
+        0.667,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "scales": [
+        3.0,
+        6.0,
+        9.0,
+        16.0,
+        32.0
+      ],
+      "arm_loader_valid": true,
+      "scratch_mib": 28.0,
+      "nan_count": 0,
+      "eval_images": 1000,
+      "groups": {
+        "person": {
+          "gt_boxes": 1073,
+          "img_count": 475,
+          "img_hit_rate": 61.1,
+          "box_recall": 36.6,
+          "precision": 97.8,
+          "mAP50": 51.0,
+          "fp_per_img": 0.019,
+          "mean_conf": 0.683,
+          "mean_ctr_err_px": 14.91
+        },
+        "car_bus_truck": {
+          "gt_boxes": 314,
+          "img_count": 196,
+          "img_hit_rate": 82.1,
+          "box_recall": 59.6,
+          "precision": 90.8,
+          "mAP50": 66.7,
+          "fp_per_img": 0.097,
+          "mean_conf": 0.824,
+          "mean_ctr_err_px": 9.4
+        },
+        "motorbike_bike": {
+          "gt_boxes": 151,
+          "img_count": 100,
+          "img_hit_rate": 79.0,
+          "box_recall": 62.3,
+          "precision": 96.9,
+          "mAP50": 70.1,
+          "fp_per_img": 0.03,
+          "mean_conf": 0.784,
+          "mean_ctr_err_px": 12.96
+        },
+        "airplane": {
+          "gt_boxes": 76,
+          "img_count": 55,
+          "img_hit_rate": 74.5,
+          "box_recall": 59.2,
+          "precision": 93.8,
+          "mAP50": 64.4,
+          "fp_per_img": 0.055,
+          "mean_conf": 0.786,
+          "mean_ctr_err_px": 9.92
+        },
+        "train": {
+          "gt_boxes": 65,
+          "img_count": 58,
+          "img_hit_rate": 74.1,
+          "box_recall": 67.7,
+          "precision": 89.8,
+          "mAP50": 70.3,
+          "fp_per_img": 0.086,
+          "mean_conf": 0.801,
+          "mean_ctr_err_px": 16.33
+        }
+      }
+    }
+  }
+}

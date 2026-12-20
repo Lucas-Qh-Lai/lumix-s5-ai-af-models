@@ -2,39 +2,48 @@
 
 # CEVA-XM4 CDNN v3 INT16 Quantized Evaluation Report
 
-> **Training Scale**: `37,611` real multi-source images (`37,611` total with physical Disk-PSF optical defocus & motion blur). Reloaded **from disk** as 4 MiB `.BIN` files and evaluated with **bit-exact INT16 quantized inference** on **502 held-out VOC2007 Val (Sharp + Optical Defocus `r=4px`)** and **128 COCO-Pose** (`arm_loader_valid=True`, `28.0 MiB` scratchpad, `0 NaN`).
+> **v1.2 Benchmark**: All five 4 MiB `.BIN` packs were reloaded from disk and verified with valid ARM loader headers, `28.0 MiB` scratchpad, `0 NaN`, and hardware descriptor parity **`0/66 diffs across all 5 packs (all 42 shared hardware descriptors preserved)`** (`thr=0.5`, held-out `VOC n=1000` / `COCO n=1000` / `WIDER FACE n=600`).
 
-### 1. Universal `ALL_SUBJECTS.BIN` vs Stock Panasonic `43_hm_d_nw.bin`
+### 1. Universal `ALL_SUBJECTS.BIN` (VOC Sharp / Optical Defocus `r=4px`)
 
-| Subject Category | Stock (Sharp) Hit/Rec | **Trained (Sharp) Hit / Rec / Prec** | Stock (Defocus `r=4`) Hit | **Trained (Defocus `r=4`) Hit / Prec** |
+| Category | Img Hit | Box Recall | Precision | mAP50 |
 |---|---:|---:|---:|---:|
-| `person` | 61.7% / 32.1% | **61.2% / 32.6% / 94.0%** | 1.9% | **1.9% / 100.0%** |
-| `cat_dog_mammal` | 69.6% / 58.7% | **91.3% / 81.3% / 55.7%** | 27.8% | **72.2% / 58.1%** |
-| `bird` | 85.2% / 50.0% | **88.9% / 52.0% / 59.1%** | 37.0% | **63.0% / 58.6%** |
-| `car_bus` | 0.0% / 0.0% | **81.4% / 41.9% / 60.8%** | 0.0% | **59.8% / 51.2%** |
-| `motorbike_bike` | 0.0% / 0.0% | **88.6% / 69.5% / 54.1%** | 0.0% | **70.0% / 43.2%** |
-| `airplane` | 0.0% / 0.0% | **76.9% / 48.8% / 80.8%** | 0.0% | **65.4% / 90.0%** |
-| `train` | 0.0% / 0.0% | **75.0% / 68.0% / 58.6%** | 0.0% | **60.0% / 48.1%** |
+| Person (VOC sharp) | **75.6%** | 52.1% | **97.0%** | 60.4 |
+| Cat / Dog / Mammal (VOC sharp) | **80.5%** | 66.5% | **88.9%** | 73.8 |
+| Bird (VOC sharp) | **77.4%** | 52.1% | **83.3%** | 53.6 |
+| Car / Bus / Truck (VOC sharp) | **81.1%** | 57.0% | **92.3%** | 68.3 |
+| Motorbike / Bike (VOC sharp) | **79.0%** | 60.3% | **91.9%** | 67.4 |
+| Airplane (VOC sharp) | **80.0%** | 59.2% | **90.0%** | 66.1 |
+| Train (VOC sharp) | **67.2%** | 60.0% | **90.7%** | 71.5 |
+| Car / Bus / Truck (defocus) | **75.0%** | 51.3% | **90.4%** | 58.1 |
+| Bird (defocus) | **67.7%** | 45.8% | **81.5%** | 50.3 |
+| Face / Eye (WIDER FACE) | **58.5%** | 10.2% | **75.7%** | 5.9 |
 
-### 2. Dedicated Motorsport / Aviation / Rail Pack `VEHICLE.BIN`
+### 2. New Portrait & Eye Specialist `HUMAN_EYE.BIN`
 
-| Category | Sharp Hit / Recall / Precision | Defocus (`r=4px`) Hit / Recall / Precision |
-|---|---:|---:|
-| `person` | **61.7% / 32.6% / 96.4%** | **1.4% / 0.5% / 100.0%** |
-| `car_bus` | **73.2% / 41.5% / 79.4%** | **51.5% / 24.1% / 87.9%** |
-| `motorbike_bike` | **84.3% / 70.5% / 88.1%** | **67.1% / 45.7% / 90.6%** |
-| `airplane` | **76.9% / 48.8% / 87.5%** | **53.8% / 34.9% / 83.3%** |
-| `train` | **75.0% / 64.0% / 76.2%** | **60.0% / 52.0% / 72.2%** |
-
-### 3. Dedicated Pet / Bird / Wildlife Pack `WILDLIFE.BIN` + COCO-Pose Face/Eye Check
-
-| Category | Img Hit | Box Recall | Precision | Mean Conf |
+| Benchmark & Category | Img Hit | Box Recall | Precision | mAP50 |
 |---|---:|---:|---:|---:|
-| `WILDLIFE:dog` | **86.0%** | 83.3% | **54.1%** | 0.75 |
-| `WILDLIFE:cat` | **96.3%** | 96.6% | **62.2%** | 0.83 |
-| `WILDLIFE:bird` | **85.2%** | 54.0% | **58.7%** | 0.84 |
-| `WILDLIFE:horse_cow_sheep` | **85.1%** | 68.5% | **60.2%** | 0.83 |
-| `COCO-Pose:person_coco` | **55.7%** | 20.9% | **96.4%** | **0.90** |
-| `COCO-Pose:person_face_eye_coco` | **29.8%** | 20.6% | **71.0%** | **0.94** |
+| WIDER FACE Face/Eye (`n=600`) | **74.7%** | 19.2% | **71.1%** | 11.4 |
+| COCO Person (sharp) | **70.2%** | 30.3% | **91.1%** | 37.8 |
+| COCO Head (sharp) | **61.3%** | 42.5% | **74.4%** | 39.9 |
+| COCO Face/Eye (sharp) | **59.7%** | 40.1% | **75.0%** | 36.8 |
+| COCO Face/Eye (defocus) | **48.5%** | 28.7% | **77.3%** | 29.2 |
+
+### 3. Specialist Packs: `VEHICLE`, `WILDLIFE` & `SMALL_EYE`
+
+| Model & Category | Img Hit | Box Recall | Precision | mAP50 |
+|---|---:|---:|---:|---:|
+| `VEHICLE`: Car / Bus / Truck (sharp) | **89.3%** | 70.1% | **92.8%** | 72.9 |
+| `VEHICLE`: Motorbike / Bike (sharp) | **86.0%** | 72.2% | **95.6%** | 74.3 |
+| `VEHICLE`: Airplane (sharp) | **81.8%** | 64.5% | **94.2%** | 73.1 |
+| `VEHICLE`: Train (sharp) | **77.6%** | 70.8% | **88.5%** | 75.6 |
+| `WILDLIFE`: Cat (COCO sharp) | **84.6%** | 81.0% | **94.0%** | 80.7 |
+| `WILDLIFE`: Dog / Mammal (VOC sharp) | **80.3%** | 67.1% | **98.6%** | 77.5 |
+| `WILDLIFE`: Bird (VOC sharp) | **77.4%** | 52.1% | **100.0%** | 75.0 |
+| `SMALL_EYE`: Person (VOC sharp) | **74.9%** | 52.7% | **97.2%** | 62.4 |
+| `SMALL_EYE`: Mammal (VOC sharp) | **81.2%** | 67.7% | **97.9%** | 78.5 |
+| `SMALL_EYE`: Bird (VOC sharp) | **77.4%** | 52.1% | **100.0%** | 71.5 |
+| `SMALL_EYE`: WIDER FACE Face/Eye | **68.2%** | 13.8% | **71.3%** | 9.0 |
+| `SMALL_EYE`: COCO Small Face/Eye | **38.6%** | 22.3% | **53.7%** | 15.1 |
 
 ![Stock vs Trained Quantized Inference](screenshots/cdnn_inference_eval.png)
