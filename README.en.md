@@ -4,7 +4,7 @@
   <b>Open-Source On-Device CEVA-XM4 DSP Multi-Subject AF Models, Reverse-Engineering Spec &amp; QAT Training Toolchain for Panasonic Lumix DC-S5 &amp; DC-S5D</b>
 </p>
 
-> ⚠️ **Beta Prerelease Notice (Limited Testing — Use with Caution)**: Paired with `v1.2.0-beta`, these models and AF takeover path have **not** undergone exhaustive real-camera testing. Known bugs remain and certain scenarios **may cause misbehavior, freezes, or unexpected reboots** (Mode 0 restores stock AF; battery pull or official V2.90 recovers). Use with caution. **Experienced developers are warmly welcome to fork, tune, and submit PRs.**
+> ℹ️ **Official Release `v1.2.1` Notice**: Pairs with `v1.2.1` firmware (strict 0.62/0.48 confidence gate, same-class NMS, 2-frame debounce, highest-confidence switching, 1.5 s reacquisition memory, and Subject AF+AE priority). Not all scenes are exhaustively field-tested; use cautiously (Mode 0 restores stock AF anytime).
 
 <p align="center">
   <a href="README.md">简体中文</a> | <b>English</b>
