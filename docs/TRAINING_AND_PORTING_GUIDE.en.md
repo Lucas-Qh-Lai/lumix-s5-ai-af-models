@@ -1,54 +1,62 @@
-> [简体中文](./TRAINING_AND_PORTING_GUIDE.md) | **English**
+[简体中文](TRAINING_AND_PORTING_GUIDE.md) · **English**　·　[README](../README.en.md)
 
-# Custom Subject Training, Quantization & Cross-Model Porting Guide
+# Training, quantization and porting
 
-This guide covers reproducing the v1.2 models, adding new custom subjects, or porting the toolchain to other Panasonic Venus Engine v10 bodies (S1 / S1H / S1R / GH5II).
+Choose the scope first. Inspecting existing models needs only Python 3. Training requires your own stock baseline and data. The v4 entry point trains the general, vehicle and wildlife packs. Running it alone cannot reproduce all five v1.2.1 binaries and their published metrics.
 
----
+## 1. Use a separate checkout
 
-## 1. Environment Setup (Apple Silicon MPS or CUDA)
+These commands target macOS and Linux. Developers and automation agents should start in a fresh directory to protect existing outputs.
 
 ```bash
+git clone https://github.com/Lucas-Qh-Lai/lumix-s5-ai-af-models.git
+cd lumix-s5-ai-af-models
 python3 -m venv .venv
-.venv/bin/pip install torch torchvision pillow numpy
+.venv/bin/python tools/s5_cdnn_studio.py generate-train-spec work/vehicle.json --pack vehicle
 ```
 
-Extract `43_hm_d_nw.bin` from your own Panasonic DC-S5 V2.90 firmware and place it at:
-```text
-work/s5_v29_cdnn/43_hm_d_nw.bin
-```
-> This repository contains no official Panasonic firmware or copyrighted binaries.
+This JSON is an example recipe. The v4 `main()` reads class rules and training settings directly from Python. For release inspection only, follow the [README](../README.en.md) and stop after verification.
 
----
+## 2. Check inputs
 
-## 2. Fetch Multi-Source Federated Datasets
+Place an authorized DC-S5 V2.90 six-class baseline at `work/s5_v29_cdnn/43_hm_d_nw.bin`. Keep stock material out of commits.
 
 ```bash
-.venv/bin/python tools/fast_fetch_datasets.py
+stock=work/s5_v29_cdnn/43_hm_d_nw.bin
+.venv/bin/python tools/s5_cdnn_studio.py inspect "$stock"
+.venv/bin/python tools/s5_cdnn_studio.py verify-roundtrip "$stock"
 ```
 
-Key training techniques:
-1. **UniDet Partial-Annotation Gradient Masking**: Unannotated class slots per dataset are masked (`-1`, zero gradient) so single-category datasets (CUB-200, Oxford-IIIT Pet, FGVC-Aircraft) never penalize other classes.
-2. **5-Layer Spatial RPN Neck QAT + Distillation**: Joint INT16 QAT over `uconv332 + rpn_5_1 + rpn_5_2 + rpn_3_1 + rpn_1` while distilling Slots 1–2 (Person & Face/Eye) to preserve factory precision.
-3. **Physical Disk-PSF Optical Defocus & Motion Blur**: Trains cold-start lock-on under severe F1.4–F2.8 bokeh blur (`r=2..5 px`) and panning motion.
-4. **STAL Small-Target Assignment + Focal Loss**: Forces Top-2 anchor assignment for `<28×28` distant eyes and aircraft.
+Expect 4,194,304 bytes, six classes, 117/117 layers and `byte_diffs=0`. If any check fails, revisit the input version and [header fields](CEVA_XM4_CDNN_V3_REVERSE_ENGINEERING.en.md).
 
----
+Data lives under `work/cdnn_dataset.nosync/`. Check the paths used by [`load_dataset_records`](../tools/train_s5_cdnn_models.py) before starting.
 
-## 3. Train, Pack & Validate
+| Relative path | Purpose and caveats |
+|---|---|
+| `VOCdevkit/VOC2007/{JPEGImages,Annotations}` | Supply images and XML. Every tenth parsed record starting at index zero goes to validation. The rest train the model. |
+| `VOCdevkit/VOC2012`, `coco2017`, `CUB_200_2011`, `oxford_pet`, `fgvc-aircraft-2013b` | Optional training sources. COCO val2017 enters training here. Check for overlap before evaluating on COCO. |
+| `coco128/images/train2017`, `coco128/labels/train2017`, `coco-pose/labels/train2017` | COCO128 and pose evaluation. Match labels to images by stem and omit scores if samples are missing. |
+
+The optional [fast_fetch_datasets.py](../tools/fast_fetch_datasets.py) covers only some sources and omits VOC, COCO128 and pose labels. It removes some existing archives and extracts downloads. Review sources, terms and paths before running and verify sample counts afterwards.
+
+## 3. Train and verify
+
+Back up existing outputs first. [train_s5_cdnn_v4.py](../tools/train_s5_cdnn_v4.py) selects MPS when available and otherwise CPU. This entry point does not select CUDA automatically.
 
 ```bash
+.venv/bin/python -m pip install torch numpy pillow
 .venv/bin/python -u tools/train_s5_cdnn_v4.py
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/ALL_SUBJECTS.BIN
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/VEHICLE.BIN
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/WILDLIFE.BIN
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/SMALL_EYE.BIN
+for pack in ALL_SUBJECTS VEHICLE WILDLIFE; do
+  .venv/bin/python tools/s5_cdnn_studio.py inspect "work/s5_v29_cdnn/$pack.BIN"
+done
 ```
 
----
+- `work/s5_v29_cdnn/` — Three binaries. Read back headers, slots, layers and proposals, then record each SHA-256.
+- `reports/cdnn_training_eval.json` — Run report. Record device, splits, sharp and simulated defocus results separately from the [v1.2 snapshot](EVALUATION_REPORT.en.md).
+- `docs/screenshots/cdnn_inference_eval.png` — Overwrites the tracked example image. Review the diff before sharing changes.
 
-## 4. Adding Your Own Subject Category
+## 4. Adding classes and testing another body
 
-1. Add a dataset loader in `tools/train_s5_cdnn_v4.py` returning `{"id", "path", "source", "boxes": [(label, [x1,y1,x2,y2])], "annotated_labels": {...}}` normalized to `384×256`.
-2. Map your new classes onto slots `3..6` while keeping `preserve_slots={1, 2}` for stock Person/Eye accuracy.
-3. Copy the resulting 4 MiB `.BIN` to `S5_AF/` on your SD card and select it in the LumiPrism Control Center.
+Trace a vehicle slot through `veh_rules`, packed names, `eval_groups_veh` and the ARM mask. Slot 6 represents trains and mode 9 uses `0x20`. For a replacement class update annotation mapping, training rules, evaluation groups and UI labels together. Test former positives as negatives. Renaming a header field cannot teach a new class.
+
+For another body, verify input shape, graph layout, scratch limits, proposal offsets, detection records and fallback behavior offline. Studio hardcodes the S5 input shape and several offsets. Stay offline until every assumption is verified.

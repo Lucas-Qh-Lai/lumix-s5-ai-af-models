@@ -1,57 +1,62 @@
-> **简体中文** | [English](./TRAINING_AND_PORTING_GUIDE.en.md)
+**简体中文** · [English](TRAINING_AND_PORTING_GUIDE.en.md)　·　[README](../README.md)
 
-# 自定义主体训练、量化打包与跨机型移植指南
+# 训练、量化与移植指南
 
-本指南面向希望继续训练新主体（如赛车手头盔、飞机驾驶舱、高铁司机室、昆虫、野生动物细分物种）或移植至其他松下 Venus Engine v10 机型（S1 / S1H / S1R / GH5II）的开发者与 AI Agent。
+先确定目标。核验现成模型只需 Python 3。训练需要自备原厂基准和数据集。当前 v4 入口训练通用、交通、野生动物三个包，无法单靠这条命令复现 v1.2.1 五个发布文件及其评测结果。
 
----
+## 1. 创建独立工作副本
 
-## 1. 环境准备（macOS Apple Silicon MPS 或 Linux/Windows CUDA）
+以下为 macOS / Linux 命令。开发者和自动化 Agent 都应先在新目录运行，避免覆盖已有输出。
 
 ```bash
+git clone https://github.com/Lucas-Qh-Lai/lumix-s5-ai-af-models.git
+cd lumix-s5-ai-af-models
 python3 -m venv .venv
-.venv/bin/pip install torch torchvision pillow numpy
+.venv/bin/python tools/s5_cdnn_studio.py generate-train-spec work/vehicle.json --pack vehicle
 ```
 
-准备官方基准模型：从你自己的松下 DC-S5 V2.90 固件中解密提取 `43_hm_d_nw.bin`，放置于：
-```text
-work/s5_v29_cdnn/43_hm_d_nw.bin
-```
-> 仓库绝不包含任何松下官方原厂固件或受版权保护的二进制文件。
+该 JSON 是示例配方。v4 的 `main()` 直接使用 Python 中的类别规则和训练参数，不读取此文件。仅检查发布包时，按 [README](../README.md) 完成校验即可。
 
----
+## 2. 检查输入
 
-## 2. 一键高速拉取多源联邦数据集
+将有权使用的 DC-S5 V2.90 六类基准文件放在 `work/s5_v29_cdnn/43_hm_d_nw.bin`。不要提交原厂文件。
 
 ```bash
-# 使用 16 并发 HTTP Range 分片下载器高速拉取 COCO2017-val + CUB-200-2011 + Oxford-IIIT Pet + FGVC-Aircraft
-.venv/bin/python tools/fast_fetch_datasets.py
+stock=work/s5_v29_cdnn/43_hm_d_nw.bin
+.venv/bin/python tools/s5_cdnn_studio.py inspect "$stock"
+.venv/bin/python tools/s5_cdnn_studio.py verify-roundtrip "$stock"
 ```
 
-### 多源联邦训练核心技术要点
-1. **UniDet 部分标注梯度掩码**：对于单类数据集（如仅标注鸟类的 `CUB-200-2011`、仅标注飞机的 `FGVC-Aircraft`、仅标注猫狗头部的 `Oxford-IIIT Pet`），在 `annotated_labels` 中声明其有效标注集，未标注槽位目标矩阵置 `-1`（梯度置零），彻底消除跨数据集误惩罚。
-2. **5 层空间 RPN 颈部（1.31 MiB）联合 INT16 QAT 微调**：不要只微调最后的 1×1 分类头！解锁 `uconv332 + rpn_5_1_conv + rpn_5_2_conv + rpn_3_1_conv + rpn_1_conv`（3×3 与 5×5 感受野），并对官方槽 1（人物）和槽 2（人脸/人眼）施加教师 Logit MSE 蒸馏锁死原厂高精度。
-3. **物理光学散焦（Disk PSF 弥散圆）+ 运动模糊增强**：对 14%–20% 训练样本施加真实圆盘点扩散函数（`r=2..5 px`）与随机角度摇拍运动模糊，教会网络在 F1.4–F2.8 大光圈严重失焦时依然能够冷启动锁焦。
-4. **STAL 小目标感知正样本分配 + 全网格校准 RetinaNet Focal Loss**：对 `<28×28` 小目标强制分配 Top-2 最佳 Anchor，避免远距离鸟眼、动物眼与高空飞机漏检。
+预期 4,194,304 字节、6 类、117/117 层、`byte_diffs=0`。若不符，先复核输入版本和 [封装字段](CEVA_XM4_CDNN_V3_REVERSE_ENGINEERING.md)。
 
----
+数据根目录为 `work/cdnn_dataset.nosync/`。按 [`load_dataset_records`](../tools/train_s5_cdnn_models.py) 实际读取的路径准备数据。
 
-## 3. 启动训练与比特精确 INT16 量化验收
+| 相对路径 | 用途与注意事项 |
+|---|---|
+| `VOCdevkit/VOC2007/{JPEGImages,Annotations}` | 准备图像与 XML。解析后的记录按索引每十条取一条验证，其余训练。 |
+| `VOCdevkit/VOC2012`, `coco2017`, `CUB_200_2011`, `oxford_pet`, `fgvc-aircraft-2013b` | 可选训练来源。COCO val2017 在这里会进入训练，另做评测时要检查样本重叠。 |
+| `coco128/images/train2017`, `coco128/labels/train2017`, `coco-pose/labels/train2017` | COCO128 与姿态评测。核对图像和同名标签，缺样本时不要报告该项成绩。 |
+
+可选的 [fast_fetch_datasets.py](../tools/fast_fetch_datasets.py) 只覆盖部分来源，不会补齐 VOC、COCO128 和姿态标签。脚本会清理部分已有压缩包并解压下载内容，运行前检查来源、授权和目录，完成后核对样本数。
+
+## 3. 运行训练并验收
+
+先备份同名文件。 [train_s5_cdnn_v4.py](../tools/train_s5_cdnn_v4.py) 优先使用 MPS，否则使用 CPU。入口未自动选择 CUDA。
 
 ```bash
-# 自动完成多源特征提取(disk memmap 低内存) -> 5层颈部+4头 QAT 训练 -> 4 MiB SIMD 打包 -> 清晰/失焦双基准评测
-.venv/bin/python -u tools/train_s5_cdnn_models.py
-
-# 校验生成的 4 MiB 二进制头、缓存上限与 ARM 加载器兼容性
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/ALL_SUBJECTS.BIN
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/VEHICLE.BIN
-.venv/bin/python tools/s5_cdnn_studio.py inspect work/s5_v29_cdnn/WILDLIFE.BIN
+.venv/bin/python -m pip install torch numpy pillow
+.venv/bin/python -u tools/train_s5_cdnn_v4.py
+for pack in ALL_SUBJECTS VEHICLE WILDLIFE; do
+  .venv/bin/python tools/s5_cdnn_studio.py inspect "work/s5_v29_cdnn/$pack.BIN"
+done
 ```
 
----
+- `work/s5_v29_cdnn/` — 三份模型。回读检查头部、槽名、层数和 Proposal，再记录各自的 SHA-256。
+- `reports/cdnn_training_eval.json` — 本次训练报告。记录设备、数据拆分、清晰和模拟失焦结果，单独保留 [v1.2 评测快照](EVALUATION_REPORT.md)。
+- `docs/screenshots/cdnn_inference_eval.png` — 会覆盖仓库中的示例图。检查工作区差异，避免误提交。
 
-## 4. 如何新增你自己的自定义主体类别
+## 4. 新增类别与跨机型检查
 
-1. 在 `tools/train_s5_cdnn_models.py` 中新增数据集解析函数，返回 `{"id", "path", "source", "boxes": [(label, [x1,y1,x2,y2])], "annotated_labels": {...}}`（坐标统一归一化到 `384×256`）。
-2. 在 `main()` 中为槽位 `3..6` 定义你的 `slot_rules`（建议始终通过 `preserve_slots={1, 2}` 保留官方人物/人眼高精度头）。
-3. 训练完成后将生成的 4 MiB `.BIN` 复制到相机 SD 卡 `A:\S5_AF\` 目录，在 LumiPrism 控制中心「对焦增强 → AI 对焦主体识别分类」选择对应档位即可零掉帧运行。
+先以车辆包为例，沿着 `veh_rules`、打包类名、`eval_groups_veh` 和 ARM 掩码核对同一个槽位。槽 6 为火车，模式 9 使用 `0x20`。替换类别时同步修改标注映射、训练规则、评测分组和显示名称，并用原类别负样本检查误检。只改文件头不会训练出新类别。
+
+迁移时先离线核对目标机的输入尺寸、图结构、工作内存、Proposal 偏移、检测记录布局与回退路径。Studio 的输入尺寸和若干偏移是 S5 常量。任一条件未经核实，都应停在离线阶段。

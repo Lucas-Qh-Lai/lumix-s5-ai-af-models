@@ -1,113 +1,57 @@
-> **简体中文** | [English](./CEVA_XM4_CDNN_V3_REVERSE_ENGINEERING.en.md)
+**简体中文** · [English](CEVA_XM4_CDNN_V3_REVERSE_ENGINEERING.en.md)　·　[README](../README.md)
 
-# Lumix DC-S5 CEVA-XM4 CDNN v3 完整逆向规范与技术架构
+# CEVA-XM4 CDNN v3 · 从模型文件到取景框
 
-> **目标硬件**：松下初代 Lumix DC-S5（`MC801` · FW V2.90 · Venus Engine v10 `panasonic,pvc03v` + CEVA-XM4 Vision DSP）
-> **兼容性提示**：同代 Venus Engine v10 机身（S1 / S1H / S1R / GH5II / BGH1 等）采用同源 CEVA-XM4 CDNN v3 管线，本文的二进制权重打包与解码协议可直接作为跨机型移植基线。
+以初代 DC-S5（MC801，FW V2.90）为分析基线。下文区分发布文件的实测字段、Python 工具的实现假设和 ARM 参考代码的行为。其他机身与固件需单独验证。
 
----
+## 1. 文件头与加载条件
 
-## 1. 模型分区与 4 MiB 二进制封装格式（`43_hm_d_nw.bin` / `44_hm_d_nw_sng.bin`）
+五个 v1.2.1 文件均为 4,194,304 字节。 [`parse_cdnn`](../tools/s5_cdnn_studio.py) 按小端读取整数。表中偏移从文件开头计算。
 
-松下 S5 在固件中内置了两个 CEVA-XM4 CDNN v3 模型分区（明文提取自固件，加载时 **无 RSA/ECDSA 签名、无 CRC 校验**）：
+| 偏移 | 字段 | v1.2.1 |
+|---|---|---|
+| `0x00` | Magic | `CDNN` |
+| `0x04` / `0x08` | 封装版本 / 头长度 | `0x801F` / 256 B |
+| `0x0C` | 工作内存请求 | `0x01C00000` (28 MiB) |
+| `0x10` | 前景类别数，低 16 位 | 6 |
+| `0x20` | 含背景的 ASCII 名称 | 7 × 32 B |
+| `0x100` / `0x104` | CDNN / DSP | 3 / XM4 |
+| `0x114` / `0x118` | 图 / 权重字节数 | 34,736 / 3,356,320 |
 
-| 分区 | NAND 加载地址 | 大小 | 输入尺寸 | 类别数 | 实际用途 |
-|---|---|---:|---|---:|---|
-| `43_hm_d_nw.bin` | `0x43E00000` (`0x067E0774`) | `4,194,304 B` (4 MiB) | `1×256×384` (Y-only, 原生 3:2) | 6 类 | **全画幅每帧主检测模型**（人物、人脸/眼、动物、动物头、鸟类、鸟头） |
-| `44_hm_d_nw_sng.bin` | `0x44200000` (`0x067E07A0`) | `4,194,304 B` (4 MiB) | `1×272×512` (Y-only ROI) | 2 类 | 次级 ROI 局部精炼通道 |
+工具的 `arm_loader_valid` 只判断魔数、工作内存不超过 `0x01D08000`、类别数为 2 或 6。参考加载器还区分六类主模型与两类 SNG 通道。五个包都走主通道，不能拿来替换 SNG。核验发布文件仍需比对长度和 SHA-256。
 
-### 1.1 256 字节封装头（Offset `0x0000..0x00FF`）
+## 2. 六个前景槽位如何复用
 
-ARM 加载器（`0x067E077A` / `0x067E07A6` → `0x068099B6`）仅验证以下字段：
+下表来自发布文件的 `classes` 和首个 Proposal 的 `scales`。槽 0 为背景，槽 1、2 分别为 `person`、`person_face`。槽名可能合并多个训练标签。配置示例 `PACK_SCHEMAS` 与发布头存在差异，例如通用包槽 3。
 
-```c
-typedef struct {
-    uint32_t magic;            /* +0x00: 0x4E4E4443 ("CDNN") */
-    uint32_t version;          /* +0x04: 0x0000801F (CDNN v3 XM4) */
-    uint32_t header_size;      /* +0x08: 0x00000100 (256 bytes) */
-    uint32_t scratch_bytes;    /* +0x0C: <= 0x01D08000 (29.03 MiB; 原厂为 0x01C00000 = 28.0 MiB) */
-    uint16_t num_classes;      /* +0x10: 6 (43_hm_d_nw) 或 2 (44_hm_d_nw_sng) */
-    uint16_t flags;            /* +0x12 */
-    uint8_t  reserved[12];     /* +0x14..+0x1F */
-    char     class_names[7][32]; /* +0x20..+0xFF: 7 x 32 B ASCII 类名（含 __background__） */
-} S5CdnnHeader;
+| 文件名 | 3 | 4 | 5 | 6 | Scales |
+|---|---|---|---|---|---|
+| `ALL_SUBJECTS` | animal_vehicle | animal_head | bird_plane | bird_nose | 3.0, 6.0, 9.0, 16.0, 32.0 |
+| `HUMAN_EYE` | person_head | tight_eye | profile_face | small_eye | 1.6, 3.2, 6.0, 11.0, 22.0 |
+| `SMALL_EYE` | mammal | animal_head | bird | bird_eye | 1.5, 3.0, 6.0, 10.0, 18.0 |
+| `WILDLIFE` | dog | cat | bird | wildlife_head | 3.0, 6.0, 9.0, 16.0, 32.0 |
+| `VEHICLE` | car_bus | motorbike | airplane | train | 3.0, 6.0, 9.0, 16.0, 32.0 |
+
+工具将输入固定描述为单通道亮度 1 × 256 × 384。117 层 PVANET-lite 的共享特征在 L078 拼为 544 × 16 × 24。颈部经 `uconv332` 和多分支 RPN 生成 448 × 16 × 24 特征。每个网格位置有 5 个宽高比 × 5 个尺度，每个分类头处理 9,600 个候选。六个二分类头各输出 50 个通道，框回归头共享 100 个通道。
+
+## 3. 权重打包与回读
+
+[train_s5_cdnn_models.py](../tools/train_s5_cdnn_models.py) 将卷积核按输出通道展平，行宽为 `L`，补零后行数为 `d0`。按下式选择权重和偏置步长，使两者都有量化余量。
+
+```python
+w_sc = max(w_max / 30000, b_max / (2e9 * max(in_scale, 1e-12)), 1e-6)
+b_sc = in_scale * w_sc
+packed = w_pad.reshape(d0 // 4, 4, L // 4, 4).transpose(0, 2, 1, 3)
 ```
 
-### 1.2 计算图与 117 层 `PVANET-lite` 拓扑（`0x0100..0x8900`）
+量化权重限制在 ±32767，按 4 × 4 块以小端 INT16 写出。偏置以小端 INT32 连续写两份。先检查 `w_bytes`、`b_bytes`，再回读比较分类和回归输出。Studio 的 `verify-roundtrip` 只重写 Proposal 参数。v4 的 `verify_v4_bitexact_roundtrip` 另用随机输入检查两种输出最大绝对差均小于 0.05。两项检查均无法证明 DSP 实机逐位一致。
 
-1. **输入预处理**：单通道亮度 `Y ∈ [0, 255]`，零均值化与量化：
-   $$x_0 = \text{clamp}\left(\text{round}\left(\frac{Y - 117.0}{0.00631733}\right), -32768, 32767\right) \times 0.00631733$$
-2. **85 层共享纯 CNN 主干（L001..L078）**：
-   - `conv1 (4×4 s=2)` → `conv2` → `conv3 (P3)` → `inc3a..inc3e (P4)` → `inc4a..inc4e (P5)` → `upsample (4×4 bilinear ConvTranspose2d)`；
-   - `L078 concat` 精确拼接顺序为 **`[maxpool(conv3), inc3e, upsample(inc4e)]`**，输出 **`544 × 16 × 24`** 多尺度超特征图！
-3. **5 层空间 RPN 颈部（1.31 MiB 核心空间容量，L079..L085）**：
-   - `uconv332` (`1×1`, `544→192`, `in_sc=0.00134991`, `o_sc=0.00034817`, ReLU) → 拆分为 `[64, 128]`；
-   - `rpn_5_1_conv` (`3×3`, `64→128`) → `rpn_5_2_conv` (`3×3`, `128→128`, 5×5 感受野, `o_sc=0.00027707`)；
-   - `rpn_3_1_conv` (`3×3`, `128→256`, 3×3 感受野, `o_sc=0.00027707`)；
-   - `rpn_1_conv` (`1×1`, `544→64`, `o_sc=0.00027707`)；
-   - 拼接为 **`448 × 16 × 24`**（`CONCAT2_OUT_SCALE = 0.00027707207`）送入检测头！
-4. **6 并行分类 RPN 头 + 1 共享回归头**：
-   - `rpn_cls_score1..6`：`1×1 Conv (448 → 50)`（补齐至 52 通道对齐 4 路 SIMD），对应 25 个 Anchor × 2 类（背景/前景）；
-   - `rpn_bbox_pred`：`1×1 Conv (448 → 100)`，布局 `(25, 4, 16, 24)`；
-   - **Anchor 生成顺序**：外层 `ratios = [0.5, 0.667, 1.0, 1.5, 2.0]`，内层 `scales = [3, 6, 9, 16, 32]`，步长 `stride = 16`。
+## 4. 从候选框到跟踪
 
----
+以下行为来自 [p_af_reference.c](../firmware/p_af_reference.c)，实际机内行为以所装插件为准。
 
-## 2. 突破核心：CEVA-XM4 统一 4×4 SIMD INT16 权重打包协议
+1. **选择文件** — `k_subj_pack_idx` 选包，`k_subj_slot_mask` 选类。先查 A 再查 B。模式 2 找不到头部有效的人像包时，依次尝试 SMALL_EYE、ALL_SUBJECTS，并将替代包限制在槽 1、2。SD 加载失败则调用原厂加载函数。
+2. **筛选** — 40 条 16 字节记录分为 4 组，每组 10 条。过滤类别、置信度与几何异常后，若第 3 组候选中心不在第 2 组的保留框内，可提升到第 2 组。这样火车等独立主体也能参与选择。
+3. **锁定与触控** — 参考实现默认进入/保持阈值为 0.45/0.33，可由 AFTUNE 调整。触摸候选框可指定主体，点在框外则可通过 `af_auto_extent_from_tap` 在亮度平面估计区域并跟踪。短时遮挡时保留跟踪状态。取景框经 `S5AfLiveBus` 传递，显示框本身不代表镜头已合焦。
 
-全部 65 个卷积层（无论是 `4×4`、`3×3` 还是 `1×1`）的权重顺序连续存放在 **`0x038D00..0x33B1E0`**，且共用**完全一致的 4×4 SIMD 块打包格式**：
-
-- 每个卷积层描述块（紧跟签名 `01 00 00 00 01 00 00 00 1c 00 00 00` + `nlen` + `name\0` 后 387 字节）关键偏移：
-  - `+0x48`: `uint32 c_out`
-  - `+0x4E`: `uint32 stride_h, stride_w`
-  - `+0x5E`: `uint32 pad_h, pad_w`
-  - `+0x86`: `uint32 d0, d1, d2, d3`（`d0 = ceil(c_out / 4) * 4`；`d3 = 1` 表示 1×1、`d3 = 36` 表示 3×3、`d3 = 16` 表示 4×4）
-  - `+0x9E`: `float32 w_sc`（权重 INT16 量化步长）
-  - `+0xC6`: `uint32 b_bytes`（双副本 INT32 偏置总字节数）
-  - `+0xE2`: `float32 b_sc`（偏置 INT32 量化步长，**必须严格满足硬件不变式 `b_sc == in_sc * w_sc`**！）
-  - `+0x10E`: `float32 o_sc`（输出激活 INT16 量化步长）
-  - `+0x15E`: `uint8 relu`（1=接 ReLU）
-- **权重打包公式（Python 验证往返最大误差 `< 4×10⁻⁶`）**：
-  ```python
-  # 展开为 (C_out_pad, L)，其中 1x1 时 L = C_in，3x3 时 L = C_in * 9
-  w_packed = w_pad.reshape(d0 // 4, 4, L // 4, 4).transpose(0, 2, 1, 3).reshape(-1).astype("<i2")
-  # 双副本 INT32 偏置（必须保证 |b| / (in_sc * w_sc) < 2^31 - 1 防溢出！）
-  b_dual = np.repeat(b_int32, 2).astype("<i4")
-  ```
-
----
-
-## 3. ARM 侧 40 槽路由、Group 3 孤立提升与硬件人脸同步屏蔽
-
-在 `03_program.bin`（FW V2.90）中，CEVA-XM4 每帧将 40 条检测结果通过唯一入口 **`0x067F3720` (`BL 0x06768D60`)** 送入 ARM：
-
-```c
-typedef struct {
-    uint8_t  class_id;       /* 0=空, 1..6=CDNN 槽位 */
-    uint8_t  pad0;
-    uint16_t x1, y1, x2, y2; /* 384x256 坐标 */
-    uint16_t pad1;
-    uint32_t score_f32;      /* IEEE-754 float32 (0.0..1.0) */
-} AfDspDet16; /* 16 B */
-```
-
-- **4 组 × 10 条分组与两个实机关键陷阱**：
-  - Group 0 (`0..9`): 槽 1 人物身体；Group 1 (`10..19`): 槽 2 人物头部；
-  - Group 2 (`20..29`): 槽 3/5 一级主目标框；Group 3 (`30..39`): 槽 4/6 子目标框（**原厂 ARM 仅在中心落入 Group 2 主框内时消费 Group 3！**）；
-  - **解法 1（孤立 Group 3 自动提升至 Group 2）**：在 `0x067F3720` Hook 中，若某条 Group 3 检测（如 `VEHICLE.BIN` 槽 4 摩托、槽 6 火车，或 `WILDLIFE.BIN` 槽 4 猫）中心不落入任何存活 Group 2 框内，自动将其提升至 Group 2 尾部作为一级追焦主框，同时完好保留“猫/狗/鸟头部在身体框内”的原厂层级优先！
-  - **解法 2（非人类分类屏蔽独立硬件人脸/人眼器）**：当掩码排除人类（`(mask & 0x03) == 0`）时，在 `0x06702BA0` (`BL 0x06702382`) 调用固件自带清零函数 `0x06703234()` 清空 `0x090C714C` (`0x124` B)，彻底杜绝赛道旁观众人脸抢焦！
-  - **解法 3（自动解禁 6 类消费）**：Hook `0x06703208` 全部 7 个调用点，即使原生菜单未手动开“动物识别”，选择任意自定义主体分类时自动放行 Groups 2–3。
-
----
-
-## 4. 实时取景全模式框选、触摸选主体与点触任意目标自适应跟踪架构
-
-在 V2.90 固件中，我们还完整逆向了 CEVA-XM4 的**实时 Y 亮度帧提交入口**与**后屏触摸事件流**，实现了照片/视频通用的实时多主体框选与任意目标点触跟踪闭环：
-
-1. **CEVA-XM4 实时帧提交点 `0x067F380C` (`BL 0x0673CB54`)**：
-   - `0x0673CB54` 向 DSP 邮箱 `0x810E` 发送指令 `0x66`，入参 `r0` 为 `0x34` 字节描述符：`+0x08` (`u16 out_w`)、`+0x0A` (`u16 out_h`)、`+0x10` (`u32 y_addr` 实时 Y 亮度平面 DRAM 指针)、`+0x14` (`u32 y_stride`)、`+0x20` (`u32 img_w`)、`+0x24` (`u32 img_h`)。
-2. **无锁共享状态总线 `S5AfLiveBus @ 0x071F9000`**：
-   - `S5_AF.S5P` 在 `0x067F3720` 将全部存活的 AI 识别框（最多 12 框，区分主锁定框与白色候选框）同步写入 `0x071F9000`；控制中心在照片/视频取景 HUD 中按物理分辨率（LCD `960×640` / EVF `1024×768`）实时绘制 L 型四角框与中文主体标签。
-3. **触摸屏多主体切换 & 任意非 AI 目标点触跟踪（`0x06475BCC`）**：
-   - **命中 AI 识别框**：锁定该目标的中心/尺寸与类别，跨帧通过最近邻 + 类别加权关联持续跟随，并将其提升至 `hdr->dets` 槽位 `[0]`（同时屏蔽同帧其他干扰框），直接驱动松下硬件 DFD 与镜头马达锁定该主体；
-   - **未命中 AI 框（点触任意物体）**：在 `0x067F380C` 下一帧直接读取实时 Y 亮度平面，执行 **8 方向自适应亮度/边缘射线扫描（`af_auto_extent_from_tap`）** 自动估算物体大致轮廓范围，提取内 80% 核心区 **8×8 零均值亮度 + 梯度特征模板**，逐帧以纯整数零 VFP 粗-精多尺度搜索（`±24px` 步长 4 → `±3px` 步长 1 + `94%/100%/106%` 尺度自适应 + One Euro 滤波 + 遮挡惯性滑行）持续跟踪，并将实时跟踪框注入 `dets[20]`（Group 2）与 `AF_CDNN_BOX_VA (0x090C663C)` 驱动硬件连续追焦。
+[训练与移植](TRAINING_AND_PORTING_GUIDE.md) · [离线评测](EVALUATION_REPORT.md)
